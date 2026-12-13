@@ -1,0 +1,74 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lookahead-check"
+version = "0.1.0"
+description = "Find look-ahead bias in indicator and feature functions: recompute on truncated data and report every row that changes. Zero dependencies."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Viprasol Tech Private Limited", email = "support@viprasol.com" }]
+keywords = [
+    "lookahead-bias",
+    "data-leakage",
+    "backtesting",
+    "repainting",
+    "feature-engineering",
+    "quant",
+    "trading",
+    "algorithmic-trading",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Office/Business :: Financial :: Investment",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+pandas = ["pandas>=2.0"]
+dev = [
+    "pandas>=2.0",
+    "ruff>=0.5,<0.16",
+    "mypy>=1.10",
+    "pytest>=8.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/Viprasol-Tech/lookahead-check"
+Repository = "https://github.com/Viprasol-Tech/lookahead-check"
+Issues = "https://github.com/Viprasol-Tech/lookahead-check/issues"
+Website = "https://viprasol.com"
+
+[project.scripts]
+lookahead-check = "lookahead_check.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lookahead_check"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "C4", "RUF"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+pythonpath = ["src"]
